@@ -417,6 +417,9 @@ body.light .tile:not(.hero) .dot{background:#0E7490;box-shadow:none}
 body.light .tile:not(.hero) .track.full::before{background:linear-gradient(90deg,rgba(14,116,144,.3),#0E7490);box-shadow:none}
 body.light :focus-visible{outline-color:#0E7490}
 @media(max-width:640px){.pl{grid-template-columns:140px 36px 1fr;font-size:13px}}
+.ipnote{margin-top:14px;border-left:4px solid #0E7490}
+.ipnote h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
+.ipnote p{margin:0;color:var(--soft);font-size:14px;line-height:1.55;max-width:85ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -699,6 +702,12 @@ body.light :focus-visible{outline-color:#0E7490}
     </div>
   </details>
 
+  <div class="tile ipnote" role="note" aria-label="Confidentiality and ownership">
+    <div class="ic"><i><svg><use href="#i-miss"/></svg></i>Confidential · ELIPAN GROUP property</div>
+    <h3>The audits and this proposal belong to ELIPAN GROUP.</h3>
+    <p>The website audit, paperwork audit, findings, website concepts and plans in this proposal are the work of CUEPA by ELIPAN GROUP LLC. We share them only so you can review this proposal. They may not be copied, shared, or used in any way, by you or anyone else (including another vendor or contractor), to plan, build or carry out any of this work without our written permission.</p>
+  </div>
+
   <div class="sec" style="padding-top:40px"><div class="eb">After you approve</div><h2>What we need from you<span class="pd">.</span></h2><p>Tick them off as you go. Your checks stay on this device.</p></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <p class="count" id="checkCount" aria-live="polite"></p>
@@ -740,7 +749,7 @@ body.light :focus-visible{outline-color:#0E7490}
     <h2>What are you making room for?</h2>
     <p><span class="flogo" role="img" aria-label="CUEPA"><svg class="lg" viewBox="0 -2235 11109 2980" aria-hidden="true"><g transform="translate(-305.1,-2540.0) scale(17.95)"><path d="M155.2 146.3 A72 72 0 1 1 155.2 53.7 A17 17 0 0 1 129.1 75.6 A38 38 0 1 0 129.1 124.4" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/></g><rect x="3385" y="-1937" width="80" height="2384" fill="currentColor" opacity=".35"/><path transform="translate(4104.5,0)" d="M788 20C1225 20 1446 -290 1466 -544H1056C1036 -417 946 -332 798 -332C600 -332 486 -471 486 -744C486 -1004 597 -1158 800 -1158C950 -1158 1038 -1073 1054 -946H1464C1427 -1306 1159 -1510 788 -1510C387 -1510 70 -1242 70 -744C70 -249 379 20 788 20ZM2269 18C2652 18 2913 -195 2913 -536V-1490H2509V-570C2509 -431 2409 -332 2269 -332C2131 -332 2031 -431 2031 -570V-1490H1627V-536C1627 -195 1884 18 2269 18ZM3105 0H4175V-326H3509V-594H4123V-912H3509V-1164H4179V-1490H3105ZM4360 0H4764V-442H4988C5328 -442 5556 -642 5556 -962C5556 -1280 5334 -1490 5002 -1490H4360ZM4764 -756V-1166H4906C5049 -1166 5134 -1091 5134 -962C5134 -836 5049 -756 4906 -756ZM5468 0H5920L6002 -286H6460L6546 0H7004L6503 -1490H5951ZM6088 -588C6140 -770 6182 -964 6223 -1159C6268 -964 6316 -770 6370 -588Z" fill="currentColor"/></svg></span>CUEPA by ELIPAN GROUP<br>Marcos Cuellar · marcoscuellar@elipangroup.com</p>
   </div>
-  <div class="legal"><span>Prepared for Cirques Experience · November 2026</span><span>© 2026 ELIPAN GROUP LLC</span></div>
+  <div class="legal"><span>Prepared for Cirques Experience · November 2026 · Confidential. The audits and this proposal may not be copied, shared or used in any way without written permission from ELIPAN GROUP LLC.</span><span>© 2026 ELIPAN GROUP LLC. All rights reserved.</span></div>
 </footer>
 
 <script>
