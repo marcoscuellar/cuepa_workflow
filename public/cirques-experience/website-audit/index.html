@@ -244,31 +244,94 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
 .btnp{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:8px;color:#fff;font-size:16px;font-weight:700;text-decoration:none;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(70% 140% at 92% 0%,rgba(196,122,62,.55) 0%,rgba(196,122,62,0) 100%),radial-gradient(80% 160% at 0% 100%,rgba(15,118,110,.9) 0%,rgba(15,118,110,0) 100%),#0E7490;box-shadow:0 1px 2px rgba(8,11,15,.18),0 6px 14px rgba(8,11,15,.18)}.btnp:hover{background:radial-gradient(70% 140% at 92% 0%,rgba(196,122,62,.65) 0%,rgba(196,122,62,0) 100%),radial-gradient(80% 160% at 0% 100%,rgba(15,118,110,.95) 0%,rgba(15,118,110,0) 100%),#0B5F76}.btnp::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.16;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
 .ipnote{margin-top:16px;background:var(--tile);border-left:4px solid var(--accent);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);font-size:14px;line-height:1.55;color:var(--text);max-width:85ch}
 .ipnote b{color:var(--ink)}
+/* Section icons + confidential footer · Dec 9 */
+.tab{gap:8px;align-items:center}
+.tab svg.ti{width:16px;height:16px;flex:none}
+footer.band .legal.conf{display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+footer.band .legal.conf svg{width:18px;height:18px;flex:none;color:#2DD4BF;margin-top:1px}
+footer.band .legal.conf b{color:#fff}
+/* Breathing room + accessibility · Dec 9 */
+.bento,.sevgrid,.cards,.flow,.journey,.rk{gap:20px}
+.tile{padding:32px;gap:16px}
+.sh{margin:72px 0 24px}
+.greet{padding:40px 0 48px}
+.greet .prep{margin-top:20px}
+.ipnote{margin-top:24px}
+.view{padding:32px 0 80px}
+.tab,.pill,a.cap{min-height:44px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:99;background:#080B0F;color:#fff;padding:12px 16px;border-radius:8px}
+.skip:focus{left:16px}
+/* Cohesion with the proposal page · Dec 9 */
+.tabs{justify-content:center;gap:4px}
+.tab{padding:9px 14px;min-height:40px}
+.tab[aria-current="page"]{background:var(--ink);color:#fff;font-weight:600}
+body{background:radial-gradient(60% 50% at 0% 70%,rgba(14,116,144,.22) 0%,rgba(247,248,248,0) 70%),radial-gradient(50% 45% at 100% 30%,rgba(45,212,191,.22) 0%,rgba(247,248,248,0) 70%),var(--bg);background-attachment:fixed;background-repeat:no-repeat}
+@media(max-width:640px){body{background-attachment:scroll}}
+.lock{color:var(--ink);display:inline-grid;justify-items:end;line-height:1;width:fit-content}
+.lock .lg{display:block;width:118px;height:auto}
+.lock span{font-size:8px;margin-top:5px;color:#5E6670}
+.tile,.fc,.flow div,.journey li{border-radius:26px}
+.bento{gap:14px}
+footer.band{margin-top:40px;padding:28px 0 16px;background:radial-gradient(60% 80% at 88% 6%,#0E7490 0%,rgba(14,116,144,0) 100%),radial-gradient(65% 90% at 6% 100%,#0F766E 0%,rgba(15,118,110,0) 100%),radial-gradient(35% 45% at 60% 65%,rgba(45,212,191,.16) 0%,rgba(45,212,191,0) 100%),#080B0F;color:#fff;border-radius:36px 36px 0 0;font-size:13px}
+footer.band .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+footer.band h2{font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.04em;color:#fff}
+footer.band p{color:rgba(255,255,255,.75)}
+footer.band .lg{display:block;width:96px;height:auto;color:#fff;margin-bottom:10px}
+footer.band .legal{max-width:1120px;margin:18px auto 0;padding:12px 32px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:rgba(255,255,255,.6)}
+/* Security, privacy & the law · Dec 9 */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;align-self:flex-start}
+.st.ok{background:var(--tealbg);color:var(--teal)} .st.gap{background:var(--amberbg);color:var(--amber)} .st.crit{background:var(--ink);color:#fff} .st.watch{background:var(--cool);color:var(--mute)}
+.rk{display:grid;gap:16px}
+.rk>div{background:var(--tile);border-radius:24px;padding:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:start}
+.rk b{font-size:17px;color:var(--ink);display:block;margin-bottom:4px} .rk p{font-size:14px;color:var(--text)}
+.rk a.fid{display:inline-flex;min-height:32px;align-items:center}
+@media(max-width:760px){.rk>div{grid-template-columns:1fr}}
+.law{width:100%;border-collapse:separate;border-spacing:0 8px}
+.law th{text-align:left;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);padding:0 16px}
+.law td{background:var(--tile);padding:16px;vertical-align:top;font-size:14px;line-height:1.45}
+.law td:first-child{border-radius:16px 0 0 16px;width:24%} .law td:last-child{border-radius:0 16px 16px 0}
+.law td b{color:var(--ink);display:block} .law td small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.law td .st{display:flex;width:fit-content;margin-bottom:6px}
+@media(max-width:860px){.law thead{display:none}.law tr{display:grid;background:var(--tile);border-radius:16px;margin-bottom:8px;box-shadow:var(--shadow)}.law td{background:none;width:auto!important;border-radius:0!important}}
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qs li{background:var(--cool);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--ink);font-weight:500}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-overview" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+<symbol id="t-pricing" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></g></symbol>
+<symbol id="t-signup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></g></symbol>
+<symbol id="t-trust" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></g></symbol>
+<symbol id="t-nav" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></g></symbol>
+<symbol id="t-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+<symbol id="t-security" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+<symbol id="t-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></g></symbol>
+<symbol id="t-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="lock" href="#overview" aria-label="CUEPA by ELIPAN GROUP, overview"><img src="/cirques-experience/website-audit/assets/cuepa-logo-ink.png" alt="CUEPA"><span>by ELIPAN GROUP</span></a>
-  <nav class="tabs" aria-label="Audit areas"><a class="tab" href="#overview" data-t="overview">Overview</a><a class="tab" href="#policy" data-t="policy">Policy &amp; pricing</a><a class="tab" href="#registration" data-t="registration">Registration</a><a class="tab" href="#trust" data-t="trust">Trust &amp; contact</a><a class="tab" href="#navigation" data-t="navigation">Navigation</a><a class="tab" href="#search" data-t="search">Search &amp; access</a><a class="tab" href="#plan" data-t="plan">The plan</a></nav>
+  <a class="lock" href="#overview" aria-label="CUEPA by ELIPAN GROUP, overview"><svg class="lg" viewBox="0 -2235 11109 2980" aria-hidden="true"><g transform="translate(-305.1,-2540.0) scale(17.95)"><path d="M155.2 146.3 A72 72 0 1 1 155.2 53.7 A17 17 0 0 1 129.1 75.6 A38 38 0 1 0 129.1 124.4" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/></g><rect x="3385" y="-1937" width="80" height="2384" fill="currentColor" opacity=".35"/><path transform="translate(4104.5,0)" d="M788 20C1225 20 1446 -290 1466 -544H1056C1036 -417 946 -332 798 -332C600 -332 486 -471 486 -744C486 -1004 597 -1158 800 -1158C950 -1158 1038 -1073 1054 -946H1464C1427 -1306 1159 -1510 788 -1510C387 -1510 70 -1242 70 -744C70 -249 379 20 788 20ZM2269 18C2652 18 2913 -195 2913 -536V-1490H2509V-570C2509 -431 2409 -332 2269 -332C2131 -332 2031 -431 2031 -570V-1490H1627V-536C1627 -195 1884 18 2269 18ZM3105 0H4175V-326H3509V-594H4123V-912H3509V-1164H4179V-1490H3105ZM4360 0H4764V-442H4988C5328 -442 5556 -642 5556 -962C5556 -1280 5334 -1490 5002 -1490H4360ZM4764 -756V-1166H4906C5049 -1166 5134 -1091 5134 -962C5134 -836 5049 -756 4906 -756ZM5468 0H5920L6002 -286H6460L6546 0H7004L6503 -1490H5951ZM6088 -588C6140 -770 6182 -964 6223 -1159C6268 -964 6316 -770 6370 -588Z" fill="currentColor"/></svg><span>By ELIPAN GROUP</span></a>
+  <nav class="tabs" aria-label="Audit areas"><a class="tab" href="#overview" data-t="overview"><svg class="ti" aria-hidden="true"><use href="#t-overview"/></svg>Overview</a><a class="tab" href="#policy" data-t="policy"><svg class="ti" aria-hidden="true"><use href="#t-pricing"/></svg>Pricing</a><a class="tab" href="#registration" data-t="registration"><svg class="ti" aria-hidden="true"><use href="#t-signup"/></svg>Sign-up</a><a class="tab" href="#trust" data-t="trust"><svg class="ti" aria-hidden="true"><use href="#t-trust"/></svg>Trust</a><a class="tab" href="#navigation" data-t="navigation"><svg class="ti" aria-hidden="true"><use href="#t-nav"/></svg>Navigation</a><a class="tab" href="#search" data-t="search"><svg class="ti" aria-hidden="true"><use href="#t-search"/></svg>Search</a><a class="tab" href="#security" data-t="security"><svg class="ti" aria-hidden="true"><use href="#t-security"/></svg>Security</a><a class="tab" href="#plan" data-t="plan"><svg class="ti" aria-hidden="true"><use href="#t-plan"/></svg>The plan</a></nav>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
 <section class="view" id="v-overview" data-v="overview">
   <div class="greet">
     <p class="eyebrow">Website audit · cirquesexperience.org</p>
     <h1>Making room for more<br><span class="sr">classes, parades, students, parents, teachers and trainers.</span><span class="cyc" aria-hidden="true">classes.</span></h1>
-    <p class="prep">Prepared for Christian Ochsner &amp; Wolfgang Bientzle · November 13, 2026</p>
-    <p class="ipnote" role="note"><b>Confidential · ELIPAN GROUP property.</b> This audit, its findings and the plan in it are the work of CUEPA by ELIPAN GROUP LLC. We share it only so you can review our proposal. It may not be copied, shared, or used in any way, by you or anyone else (including another vendor or contractor), to plan, build or carry out any of this work without our written permission.</p>
+    <p class="prep">Prepared for Christian Ochsner &amp; Wolfgang Bientzle · December 9, 2026</p>
+    
   </div>
   <div class="bento">
     <section class="tile s3 intro" aria-labelledby="introh">
       <div class="introtext">
         <p class="eyebrow">Step 1 of the CUEPA process · FIND</p>
         <h2 id="introh">We walked your site the way a parent would<span class="pd">.</span></h2>
-        <p>Before we build anything, we find where time is going for you and for your families. Our team tested every public page of cirquesexperience.org and walked every sign-up path, from the home page to the payment screen.</p>
-        <p>What we found isn’t about your programs. Your story, your coaches and your community are the strongest things on the site. The gaps are in the sign-up systems and paperwork around them, and every one of them has a fix.</p>
+        <p>We tested every page and every sign-up path.</p>
+        <p>Your programs are the strongest part of the site. Every gap we found has a fix.</p>
       </div>
       <ol class="loop" aria-label="The CUEPA process">
         <li class="on"><b>FIND</b><span>Room Map</span><em>You are here</em></li>
@@ -281,13 +344,13 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
     <section class="tile s3 sevtile" aria-labelledby="sevh">
       <div class="sevtop">
         <div><p class="eyebrow">Severity</p>
-        <h2 id="sevh" class="sevh">20 website findings. <span>4 need fixing before anything else.</span></h2></div>
+        <h2 id="sevh" class="sevh">20 things we noticed. <span>4 are the best place to start.</span></h2></div>
       </div>
       <div class="sevgrid">
-        <button type="button" class="sv critical" data-sev="critical" aria-expanded="false" aria-controls="sevlist"><span class="svw"><i aria-hidden="true">◆</i>Critical</span><span class="svn">4</span><span class="svd">Money, safety or legal risk. Fix first.</span><span class="svgo">See them →</span></button>
-        <button type="button" class="sv high" data-sev="high" aria-expanded="false" aria-controls="sevlist"><span class="svw"><i aria-hidden="true">▲</i>High</span><span class="svn">6</span><span class="svd">Families drop off or call to ask.</span><span class="svgo">See them →</span></button>
-        <button type="button" class="sv medium" data-sev="medium" aria-expanded="false" aria-controls="sevlist"><span class="svw"><i aria-hidden="true">●</i>Medium</span><span class="svn">6</span><span class="svd">Slows people down or weakens trust.</span><span class="svgo">See them →</span></button>
-        <button type="button" class="sv low" data-sev="low" aria-expanded="false" aria-controls="sevlist"><span class="svw"><i aria-hidden="true">○</i>Low</span><span class="svn">4</span><span class="svd">Polish for search and copy.</span><span class="svgo">See them →</span></button>
+        <button type="button" class="sv critical" data-sev="critical" aria-expanded="false" aria-controls="sevlist"><span class="svw"><i aria-hidden="true">◆</i>Start here</span><span class="svn">4</span><span class="svd">Touches money, safety or paperwork.</span><span class="svgo">See them →</span></button>
+        <button type="button" class="sv high" data-sev="high" aria-expanded="false" aria-controls="sevlist"><span class="svw"><i aria-hidden="true">▲</i>Next</span><span class="svn">6</span><span class="svd">Where families get stuck or call to ask.</span><span class="svgo">See them →</span></button>
+        <button type="button" class="sv medium" data-sev="medium" aria-expanded="false" aria-controls="sevlist"><span class="svw"><i aria-hidden="true">●</i>Soon</span><span class="svn">6</span><span class="svd">Small slowdowns along the way.</span><span class="svgo">See them →</span></button>
+        <button type="button" class="sv low" data-sev="low" aria-expanded="false" aria-controls="sevlist"><span class="svw"><i aria-hidden="true">○</i>Polish</span><span class="svn">4</span><span class="svd">Finishing touches for search and copy.</span><span class="svgo">See them →</span></button>
       </div>
       <div class="sevlist" id="sevlist" hidden></div>
       <div class="research"><span class="rlab">The research</span>
@@ -297,11 +360,11 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
 
     <div class="tile s2">
       <div class="th"><h3>Where the problems are</h3><span class="cap">Tap an area</span></div>
-      <table class="heat"><caption class="sr">Findings by audit area and severity</caption><thead><tr><td></td><th scope="col" class="hh"><span aria-hidden="true">◆ </span>Critical</th><th scope="col" class="hh"><span aria-hidden="true">▲ </span>High</th><th scope="col" class="hh"><span aria-hidden="true">● </span>Medium</th><th scope="col" class="hh"><span aria-hidden="true">○ </span>Low</th></tr></thead><tbody><tr><th scope="row"><a class="ha" href="#policy">Policy &amp; pricing</a></th><td class="hc critical l2">2</td><td class="hc high l1">1</td><td class="hc medium l1">1</td><td class="hc low l1">1</td></tr><tr><th scope="row"><a class="ha" href="#registration">Registration</a></th><td class="hc critical l1">1</td><td class="hc high l3">3</td><td class="hc medium l1">1</td><td class="hc low l0"><span class="sr">0</span></td></tr><tr><th scope="row"><a class="ha" href="#trust">Trust &amp; contact</a></th><td class="hc critical l1">1</td><td class="hc high l1">1</td><td class="hc medium l0"><span class="sr">0</span></td><td class="hc low l2">2</td></tr><tr><th scope="row"><a class="ha" href="#navigation">Navigation</a></th><td class="hc critical l0"><span class="sr">0</span></td><td class="hc high l1">1</td><td class="hc medium l3">3</td><td class="hc low l0"><span class="sr">0</span></td></tr><tr><th scope="row"><a class="ha" href="#search">Search &amp; access</a></th><td class="hc critical l0"><span class="sr">0</span></td><td class="hc high l0"><span class="sr">0</span></td><td class="hc medium l1">1</td><td class="hc low l1">1</td></tr></tbody></table>
+      <table class="heat"><caption class="sr">Findings by audit area and severity</caption><thead><tr><td></td><th scope="col" class="hh"><span aria-hidden="true">◆ </span>Start here</th><th scope="col" class="hh"><span aria-hidden="true">▲ </span>Next</th><th scope="col" class="hh"><span aria-hidden="true">● </span>Soon</th><th scope="col" class="hh"><span aria-hidden="true">○ </span>Polish</th></tr></thead><tbody><tr><th scope="row"><a class="ha" href="#policy">Policy &amp; pricing</a></th><td class="hc critical l2">2</td><td class="hc high l1">1</td><td class="hc medium l1">1</td><td class="hc low l1">1</td></tr><tr><th scope="row"><a class="ha" href="#registration">Registration</a></th><td class="hc critical l1">1</td><td class="hc high l3">3</td><td class="hc medium l1">1</td><td class="hc low l0"><span class="sr">0</span></td></tr><tr><th scope="row"><a class="ha" href="#trust">Trust &amp; contact</a></th><td class="hc critical l1">1</td><td class="hc high l1">1</td><td class="hc medium l0"><span class="sr">0</span></td><td class="hc low l2">2</td></tr><tr><th scope="row"><a class="ha" href="#navigation">Navigation</a></th><td class="hc critical l0"><span class="sr">0</span></td><td class="hc high l1">1</td><td class="hc medium l3">3</td><td class="hc low l0"><span class="sr">0</span></td></tr><tr><th scope="row"><a class="ha" href="#search">Search &amp; access</a></th><td class="hc critical l0"><span class="sr">0</span></td><td class="hc high l0"><span class="sr">0</span></td><td class="hc medium l1">1</td><td class="hc low l1">1</td></tr></tbody></table>
     </div>
     <a class="tile hero ember" href="#plan">
       <div class="th"><p class="cap">Recommendation</p><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-      <h2>Replace iClassPro, in two steps<span class="pd">.</span></h2>
+      <h2>One sign-up path, in two steps<span class="pd">.</span></h2>
       <p class="cap">First, sign-up and forms on your own site. Then a Smart Scheduler built for circus arts.</p>
     </a>
 
@@ -332,6 +395,12 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
       <div class="split"><div><span class="big">11</span><span class="cap">fixable on the current site</span></div><div><span class="big">9</span><span class="cap">solved by the new site</span></div></div>
     </a>
 
+    <a class="tile s3 tex" href="#security">
+      <div class="th"><p class="eyebrow" style="color:var(--signal)">New · Security, privacy &amp; the law</p><span class="go" aria-hidden="true" style="background:#fff;color:var(--ink)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      <h3 style="font-size:22px;letter-spacing:-.02em">Let’s give kids’ medical, allergy and pickup info one safe home<span class="pd">.</span></h3>
+      <p class="cap" style="color:rgba(255,255,255,.9)">5 security steps · 5 privacy steps · 6 laws and rules reviewed · what CUEPA builds in to protect Cirques →</p>
+    </a>
+
     <div class="tile s3">
       <div class="th"><h3>Four systems to sign up</h3><a class="cap" href="#f-05">F-05 →</a></div>
       <div class="sys">
@@ -358,35 +427,35 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
 <div class="acount"><span class="big">5</span><span class="dots" aria-hidden="true"><b class="critical"></b><b class="critical"></b><b class="high"></b><b class="medium"></b><b class="low"></b></span><span class="sr">findings in this area</span></div></div>
 <div class="tools"><button class="pill" data-open="1">Open all</button><button class="pill" data-open="0">Close all</button></div>
 <div class="cards"><details class="fc" id="f-01">
-<summary><span class="fid">F-01</span><span class="ft">Refund rules contradict each other</span><span class="sev critical"><i aria-hidden="true">◆</i>Critical</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-01</span><span class="ft">Refund rules read differently from page to page</span><span class="sev critical"><i aria-hidden="true">◆</i>Start here</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>/summer-circus-camp · camp pass product pages · /aftercare</span><span><small>Heuristic</small>H4 · Consistency and standards</span><span><small>Effort</small>S</span></div>
   <div class="bars"><p class="cap">What an unused pass refunds, by page</p><div class="bar"><span class="bl">Day pass · camp page</span><span class="bt"><b style="width:88.2%"></b></span><span class="bv">75%</span></div><div class="bar"><span class="bl">Day pass · checkout</span><span class="bt"><b style="width:100.0%"></b></span><span class="bv">85%</span></div><div class="bar"><span class="bl">Half-day · camp page</span><span class="bt"><b style="width:0.0%"></b></span><span class="bv">0%</span></div><div class="bar"><span class="bl">Half-day · checkout (typo)</span><span class="bt"><b style="width:52.9%"></b></span><span class="bv">45%</span></div></div>
   <ul class="ev"><li>Summer Camp page: unused day passes refunded “7 5%” (75%); half-day passes “nonrefundable”.</li><li>Day Pass and Weekly Pass product pages: “85% of the value of unused … passes is refunded automatically”.</li><li>Half-Day Pass product page: “4**5%” refunded, which contradicts “nonrefundable”.</li><li>After-school page states two rules: a full refund less a 20% fee 48 hours out, and full credit 30+ days out / 50% at 7–30 days.</li></ul>
-  <div class="ir"><div><small>Impact</small><p>Parents can quote whichever page favours them. This is the documented source of refund disputes months after a session.</p></div><div class="rc"><small>Goal</small><p>One refund answer, no matter where a family reads it.</p></div></div>
+  <div class="ir"><div><small>Impact</small><p>Parents may go by whichever page they saw first, which can turn into refund questions months later.</p></div><div class="rc"><small>Goal</small><p>One refund answer, no matter where a family reads it.</p></div></div>
 </div></details><details class="fc" id="f-03">
-<summary><span class="fid">F-03</span><span class="ft">Required family forms are not available on the site</span><span class="sev critical"><i aria-hidden="true">◆</i>Critical</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-03</span><span class="ft">Family forms aren’t on the site yet</span><span class="sev critical"><i aria-hidden="true">◆</i>Start here</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>/services-2 (Forms and Policies) · site footer</span><span><small>Heuristic</small>H10 · Help and documentation</span><span><small>Effort</small>M</span></div>
   
   <ul class="ev"><li>Forms page text indexed by Google: “This is a page with all CirquesExperiences waivers, permission slips, etc..” No documents found.</li><li>Footer has no waiver, refund, privacy or terms link; “Do Not Sell My Personal Information” is unlinked.</li><li>Paperwork review: liability waiver + photo release, medical/allergy/emergency form and approved-pickup list are missing.</li></ul>
   <div class="ir"><div><small>Impact</small><p>No signed record exists when an injury, pickup question or photo complaint comes up. Chicago Public Schools sites also expect signed waivers and pickup lists.</p></div><div class="rc"><small>Goal</small><p>Every family’s required forms signed and on file.</p></div></div>
 </div></details><details class="fc" id="f-08">
-<summary><span class="fid">F-08</span><span class="ft">Prices differ from page to page</span><span class="sev high"><i aria-hidden="true">▲</i>High</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-08</span><span class="ft">A few prices differ between pages</span><span class="sev high"><i aria-hidden="true">▲</i>Next</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>/summer-circus-camp · /inhouse-services · product pages · day camp events</span><span><small>Heuristic</small>H4 · Consistency and standards</span><span><small>Effort</small>S</span></div>
   <div class="bars"><p class="cap">Camp day price shown</p><div class="bar"><span class="bl">In-house Services</span><span class="bt"><b style="width:89.5%"></b></span><span class="bv">$85</span></div><div class="bar"><span class="bl">2026 camp page</span><span class="bt"><b style="width:97.4%"></b></span><span class="bv">$92.50</span></div><div class="bar"><span class="bl">2025 page</span><span class="bt"><b style="width:100.0%"></b></span><span class="bv">$95</span></div></div>
   <ul class="ev"><li>Camp day: $92.50 (2026 camp page and product page) · $85 (In-house Services) · $95 (2025 page).</li><li>Camp week: $437.50 (camp page) · $450.00 (Weekly Pass product page).</li><li>Before/aftercare: $10 per hour (In-house Services) · $12.50 per hour (day camp events).</li></ul>
   <div class="ir"><div><small>Impact</small><p>Families screenshot the lowest price. Staff end up honouring it or arguing.</p></div><div class="rc"><small>Goal</small><p>One price for each program, everywhere it appears.</p></div></div>
 </div></details><details class="fc" id="f-13">
-<summary><span class="fid">F-13</span><span class="ft">Age ranges don’t agree</span><span class="sev medium"><i aria-hidden="true">●</i>Medium</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-13</span><span class="ft">Age ranges vary by page</span><span class="sev medium"><i aria-hidden="true">●</i>Soon</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Home · camp pages · day camps · scholarships</span><span><small>Heuristic</small>H4 · Consistency and standards</span><span><small>Effort</small>S</span></div>
   
   <ul class="ev"><li>Home: “5 to 99” and “ages 3-17”. Summer camp: 5–14. Day camps: 5–13. Scholarships: up to 15.</li></ul>
   <div class="ir"><div><small>Impact</small><p>Parents of 3-, 4- and 14-year-olds can’t tell if their child fits.</p></div><div class="rc"><small>Goal</small><p>A clear age range for every program.</p></div></div>
 </div></details><details class="fc" id="f-20">
-<summary><span class="fid">F-20</span><span class="ft">Party prices don’t scale evenly</span><span class="sev low"><i aria-hidden="true">○</i>Low</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-20</span><span class="ft">Party prices could scale more evenly</span><span class="sev low"><i aria-hidden="true">○</i>Polish</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Birthday Parties</span><span><small>Heuristic</small>H4 · Consistency and standards</span><span><small>Effort</small>S</span></div>
   
@@ -397,35 +466,35 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
 <div class="acount"><span class="big">5</span><span class="dots" aria-hidden="true"><b class="critical"></b><b class="high"></b><b class="high"></b><b class="high"></b><b class="medium"></b></span><span class="sr">findings in this area</span></div></div>
 <div class="tools"><button class="pill" data-open="1">Open all</button><button class="pill" data-open="0">Close all</button></div>
 <div class="cards"><details class="fc" id="f-02">
-<summary><span class="fid">F-02</span><span class="ft">Safety and emergency details are collected after payment</span><span class="sev critical"><i aria-hidden="true">◆</i>Critical</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-02</span><span class="ft">Safety details come in after payment</span><span class="sev critical"><i aria-hidden="true">◆</i>Start here</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>/product-page/summer-camp-day-pass · /summer-camp-registration</span><span><small>Heuristic</small>H5 · Error prevention</span><span><small>Effort</small>M</span></div>
   
   <ul class="ev"><li>Product pages: “After checkout, families must complete the Summer Camp Registration Form to provide camper and emergency information.”</li><li>Registration page: “this registration form must be completed after purchase for each child attending camp.”</li></ul>
   <div class="ir"><div><small>Impact</small><p>A camper can be paid for and arrive with no emergency contact, medical or allergy information, or signed waiver on file.</p></div><div class="rc"><small>Goal</small><p>No child arrives without safety and emergency information on file.</p></div></div>
 </div></details><details class="fc" id="f-05">
-<summary><span class="fid">F-05</span><span class="ft">Registration is split across four systems</span><span class="sev high"><i aria-hidden="true">▲</i>High</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-05</span><span class="ft">Sign-up lives in four systems</span><span class="sev high"><i aria-hidden="true">▲</i>Next</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Site-wide</span><span><small>Heuristic</small>H4 · Consistency and standards</span><span><small>Effort</small>L</span></div>
   
   <ul class="ev"><li>iClassPro: classes, after-school, and even the “About” link.</li><li>Wix Store: summer camp passes.  Wix Events: shows and day camps.  RegFox: Wheel Weekend.</li><li>A 2023 show page: “Some of our customers had difficulties ordering/paying for tickets.”</li></ul>
   <div class="ir"><div><small>Impact</small><p>Each system has its own account, receipts and rules. Families can’t see everything they’ve bought; staff reconcile four sources.</p></div><div class="rc"><small>Goal</small><p>One place for families to sign up for everything.</p></div></div>
 </div></details><details class="fc" id="f-06">
-<summary><span class="fid">F-06</span><span class="ft">An account is required before anything else</span><span class="sev high"><i aria-hidden="true">▲</i>High</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-06</span><span class="ft">Families make an account before they can look</span><span class="sev high"><i aria-hidden="true">▲</i>Next</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>portal.iclasspro.com/chicagowheeljam/dashboard</span><span><small>Heuristic</small>H7 · Flexibility and efficiency of use</span><span><small>Effort</small>L</span></div>
   <div class="bars"><p class="cap">Steps to enroll</p><div class="bar"><span class="bl">Today</span><span class="bt"><b style="width:100.0%"></b></span><span class="bv">10</span></div><div class="bar"><span class="bl">New site</span><span class="bt"><b style="width:40.0%"></b></span><span class="bv">4</span></div></div>
   <ul class="ev"><li>Portal: “All registrations start with creating an account.”</li><li>iClassPro’s documented flow: create account, verify email, accept policies, add student, select class, answer questions, choose schedule, add to cart, pay.</li><li>The site carries a 10-part FAQ explaining how to register.</li></ul>
   <div class="ir"><div><small>Impact</small><p>First-time, drop-in and one-day camp buyers meet a wall before they see a price.</p></div><div class="rc"><small>Goal</small><p>New families can see what they’re buying before they commit.</p></div></div>
 </div></details><details class="fc" id="f-07">
-<summary><span class="fid">F-07</span><span class="ft">Class prices and schedules are hidden until the portal</span><span class="sev high"><i aria-hidden="true">▲</i>High</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-07</span><span class="ft">Prices and times show up only in the portal</span><span class="sev high"><i aria-hidden="true">▲</i>Next</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Home · Kids &amp; Teens · Adults → portal /classes</span><span><small>Heuristic</small>H6 · Recognition rather than recall</span><span><small>Effort</small>M</span></div>
   
   <ul class="ev"><li>In-house Services: “Fees, Dates, and Times find in our Customer Portal”.</li><li>CircusConnect listing tells families pricing is not on the website.</li></ul>
   <div class="ir"><div><small>Impact</small><p>Parents commit effort before they know the cost. Peer schools (Actors Gymnasium, NECCA, SANCA) show days, times and prices up front.</p></div><div class="rc"><small>Goal</small><p>Prices and schedules visible before sign-up.</p></div></div>
 </div></details><details class="fc" id="f-11">
-<summary><span class="fid">F-11</span><span class="ft">Parties and events are quoted by hand</span><span class="sev medium"><i aria-hidden="true">●</i>Medium</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-11</span><span class="ft">Parties and events are quoted by hand</span><span class="sev medium"><i aria-hidden="true">●</i>Soon</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Birthday Parties · Parades &amp; Performances</span><span><small>Heuristic</small>H7 · Flexibility and efficiency of use</span><span><small>Effort</small>M</span></div>
   
@@ -436,28 +505,28 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
 <div class="acount"><span class="big">4</span><span class="dots" aria-hidden="true"><b class="critical"></b><b class="high"></b><b class="low"></b><b class="low"></b></span><span class="sr">findings in this area</span></div></div>
 <div class="tools"><button class="pill" data-open="1">Open all</button><button class="pill" data-open="0">Close all</button></div>
 <div class="cards"><details class="fc" id="f-04">
-<summary><span class="fid">F-04</span><span class="ft">The registration portal shows a different business</span><span class="sev critical"><i aria-hidden="true">◆</i>Critical</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-04</span><span class="ft">The sign-up portal shows another name</span><span class="sev critical"><i aria-hidden="true">◆</i>Start here</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>portal.iclasspro.com/chicagowheeljam/*</span><span><small>Heuristic</small>H2 · Match between system and the real world</span><span><small>Effort</small>S</span></div>
   
   <ul class="ev"><li>Portal header reads “Chicago Wheel JAM, 2045 W Grand Ave STE B, Chicago, IL 60612” (client-supplied audit).</li><li>The business is Cirques Experience, 5944 N Magnolia Ave, 60660.</li></ul>
   <div class="ir"><div><small>Impact</small><p>Families leave a branded site for a page with another name and a West Town address. Trust drops at the moment of payment; some may drive to the wrong place.</p></div><div class="rc"><small>Goal</small><p>Families see Cirques Experience, and the right address, at every step.</p></div></div>
 </div></details><details class="fc" id="f-09">
-<summary><span class="fid">F-09</span><span class="ft">Contact details conflict</span><span class="sev high"><i aria-hidden="true">▲</i>High</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-09</span><span class="ft">Several phone numbers and addresses are in use</span><span class="sev high"><i aria-hidden="true">▲</i>Next</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Footers site-wide · /camps · event pages · portal · directories</span><span><small>Heuristic</small>H2 · Match between system and the real world</span><span><small>Effort</small>S</span></div>
   <div class="bars"><p class="cap">Contact details in use</p><div class="bar"><span class="bl">Phone numbers</span><span class="bt"><b style="width:100.0%"></b></span><span class="bv">5</span></div><div class="bar"><span class="bl">Addresses</span><span class="bt"><b style="width:60.0%"></b></span><span class="bv">3</span></div></div>
   <ul class="ev"><li>Phones: (312) 598-2040 · (847) 305-4404 · (312) 305-4404 · (312) 375-5264 · (773) 430-3084.</li><li>Addresses: 5944 N Magnolia (correct) · “5944 W Magnolia” in many page footers · 2045 W Grand Ave (portal).</li><li>Edgewater Chamber listing still shows 829 W. Gunnison St.</li></ul>
   <div class="ir"><div><small>Impact</small><p>Calls go to the wrong person; maps send families to the wrong side of the city.</p></div><div class="rc"><small>Goal</small><p>One phone number and one address families can trust.</p></div></div>
 </div></details><details class="fc" id="f-18">
-<summary><span class="fid">F-18</span><span class="ft">Reviews are hidden and the review link is fragile</span><span class="sev low"><i aria-hidden="true">○</i>Low</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-18</span><span class="ft">Great parent reviews are hard to find</span><span class="sev low"><i aria-hidden="true">○</i>Polish</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Home · party page · past camp pages</span><span><small>Heuristic</small>H8 · Aesthetic and minimalist design</span><span><small>Effort</small>S</span></div>
   
   <ul class="ev"><li>One testimonial on the home page; others spread across party and old camp pages.</li><li>“Leave us a review” opens a Google search session, not the review form.</li></ul>
   <div class="ir"><div><small>Impact</small><p>Strong parent feedback isn’t doing its job.</p></div><div class="rc"><small>Goal</small><p>Parent reviews where new families can see them.</p></div></div>
 </div></details><details class="fc" id="f-19">
-<summary><span class="fid">F-19</span><span class="ft">The business name is written three ways</span><span class="sev low"><i aria-hidden="true">○</i>Low</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-19</span><span class="ft">The name appears three ways</span><span class="sev low"><i aria-hidden="true">○</i>Polish</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Site, portal, footer</span><span><small>Heuristic</small>H4 · Consistency and standards</span><span><small>Effort</small>S</span></div>
   
@@ -468,46 +537,46 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
 <div class="acount"><span class="big">4</span><span class="dots" aria-hidden="true"><b class="high"></b><b class="medium"></b><b class="medium"></b><b class="medium"></b></span><span class="sr">findings in this area</span></div></div>
 <div class="tools"><button class="pill" data-open="1">Open all</button><button class="pill" data-open="0">Close all</button></div>
 <div class="cards"><details class="fc" id="f-10">
-<summary><span class="fid">F-10</span><span class="ft">Key links go nowhere</span><span class="sev high"><i aria-hidden="true">▲</i>High</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-10</span><span class="ft">A few links don’t lead anywhere yet</span><span class="sev high"><i aria-hidden="true">▲</i>Next</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Header “Contact Us” · Home “Plan an Event” · footer</span><span><small>Heuristic</small>H3 · User control and freedom</span><span><small>Effort</small>S</span></div>
   
   <ul class="ev"><li>“Contact Us” in the header and “Contact us” under Plan an Event have no link.</li><li>Hero “Learn more” opens the portal login dashboard, not information.</li></ul>
-  <div class="ir"><div><small>Impact</small><p>The highest-value inquiries (parties, performances) hit a dead click.</p></div><div class="rc"><small>Goal</small><p>Every button leads somewhere useful.</p></div></div>
+  <div class="ir"><div><small>Impact</small><p>Party and performance inquiries, often your biggest bookings, can stall on a click.</p></div><div class="rc"><small>Goal</small><p>Every button leads somewhere useful.</p></div></div>
 </div></details><details class="fc" id="f-12">
-<summary><span class="fid">F-12</span><span class="ft">Out-of-date content is still live</span><span class="sev medium"><i aria-hidden="true">●</i>Medium</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-12</span><span class="ft">Some older pages are still up</span><span class="sev medium"><i aria-hidden="true">●</i>Soon</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>/copy-of-template (Scholarships) · 2024/2025 camp pages · event pages</span><span><small>Heuristic</small>H1 · Visibility of system status</span><span><small>Effort</small>S</span></div>
   
   <ul class="ev"><li>Scholarships: “Applications for the 2024–2025 season are closed.”</li><li>Live pages for 2024 and 2025 summer camps; an expired April 2026 promo code; event pages from 2023–2026.</li></ul>
   <div class="ir"><div><small>Impact</small><p>Families can’t tell what is current, and Google keeps sending them to old pages.</p></div><div class="rc"><small>Goal</small><p>Only current programs, prices and dates on the site.</p></div></div>
 </div></details><details class="fc" id="f-14">
-<summary><span class="fid">F-14</span><span class="ft">Menus route to the wrong places</span><span class="sev medium"><i aria-hidden="true">●</i>Medium</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-14</span><span class="ft">Some menu items land in unexpected places</span><span class="sev medium"><i aria-hidden="true">●</i>Soon</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Main navigation</span><span><small>Heuristic</small>H4 · Consistency and standards</span><span><small>Effort</small>S</span></div>
   
   <ul class="ev"><li>Both “See classes” buttons (Kids, Adults) go to the same unfiltered portal list.</li><li>After School is split across portal /camps/9, the Events calendar and /afterschool-programs.</li><li>Template addresses: copy-of-template-3, copy-of-template-4; Parades &amp; Performances lives at copy-of-birthday-parties.</li></ul>
   <div class="ir"><div><small>Impact</small><p>Visitors lose their place and their audience choice.</p></div><div class="rc"><small>Goal</small><p>Every menu item lands where families expect.</p></div></div>
 </div></details><details class="fc" id="f-15">
-<summary><span class="fid">F-15</span><span class="ft">Placeholders, typos and file names are visible</span><span class="sev medium"><i aria-hidden="true">●</i>Medium</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-15</span><span class="ft">A few placeholders and typos slipped through</span><span class="sev medium"><i aria-hidden="true">●</i>Soon</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Unicycle, Summer Camp, Kids &amp; Teens, In-house Services pages</span><span><small>Heuristic</small>H8 · Aesthetic and minimalist design</span><span><small>Effort</small>S</span></div>
   
   <ul class="ev"><li>“call us at [Your Phone Number]”, “LINK”, “Blue Skies”.</li><li>“Cyrc Wheel”, “Businness”, “Scholarship’s”, “$162.5”, “$2,887.5”.</li><li>Image names shown as text: “Screenshot 2025-08-24 at 6.04.41 PM”, “Copy of IMG_6273”.</li></ul>
-  <div class="ir"><div><small>Impact</small><p>Reads as unfinished at the exact point a parent is deciding to trust you with their child.</p></div><div class="rc"><small>Goal</small><p>Copy that reads as finished and professional.</p></div></div>
+  <div class="ir"><div><small>Impact</small><p>A quick clean-up makes the site feel as polished as your programs.</p></div><div class="rc"><small>Goal</small><p>Copy that reads as finished and professional.</p></div></div>
 </div></details></div></section><section class="view" id="v-search" data-v="search">
 <div class="ah"><div><p class="eyebrow">Audit area</p><h2>Search &amp; accessibility</h2></div>
 <div class="acount"><span class="big">2</span><span class="dots" aria-hidden="true"><b class="medium"></b><b class="low"></b></span><span class="sr">findings in this area</span></div></div>
 <div class="tools"><button class="pill" data-open="1">Open all</button><button class="pill" data-open="0">Close all</button></div>
 <div class="cards"><details class="fc" id="f-16">
-<summary><span class="fid">F-16</span><span class="ft">Images lack useful descriptions</span><span class="sev medium"><i aria-hidden="true">●</i>Medium</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-16</span><span class="ft">Images need short descriptions</span><span class="sev medium"><i aria-hidden="true">●</i>Soon</span><span class="fx">New site</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Home and gallery pages</span><span><small>Heuristic</small>WCAG · WCAG 2.1 · 1.1.1 Non-text content</span><span><small>Effort</small>S</span></div>
   
   <ul class="ev"><li>Empty alt text on a main image; “gymnast graphic” and “our logo” used twice; “Group 34”.</li></ul>
   <div class="ir"><div><small>Impact</small><p>Screen-reader users hear nothing useful; search engines learn nothing from the images.</p></div><div class="rc"><small>Goal</small><p>Images that work for screen readers and search.</p></div></div>
 </div></details><details class="fc" id="f-17">
-<summary><span class="fid">F-17</span><span class="ft">Search listing is cut off and unfocused</span><span class="sev low"><i aria-hidden="true">○</i>Low</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="fid">F-17</span><span class="ft">The Google listing gets cut off</span><span class="sev low"><i aria-hidden="true">○</i>Polish</span><span class="fx">Quick win</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="fb">
   <div class="fmeta"><span><small>Where</small>Home page metadata</span><span><small>Heuristic</small>H4 · Consistency and standards</span><span><small>Effort</small>S</span></div>
   
@@ -528,22 +597,22 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
     <li><b>Hunts for the class</b><span>Kids and adults share one unfiltered list.</span><em>“Which one is for my kid?”</em><a class="fid" href="#f-14">F-14</a></li>
     <li><b>Pays after 10 steps</b><span>Waivers and forms aren’t on the site.</span><em>“Did I sign everything?”</em><a class="fid" href="#f-03">F-03</a></li>
   </ol>
-  <div class="sh"><h2>The same parent, on the new site</h2><a class="cap" href="/cirques-experience/proposal#plan">See each step with the website concept →</a></div>
+  <div class="sh"><h2>The same parent, on the new site</h2><a class="cap" href="/cirques-experience/proposal#plan" target="_blank" rel="noopener">See each step with the website concept →</a></div>
   <div class="flow">
-    <div><b>Find a class</b><span>Age, day, discipline, price shown. No account needed to look.</span></div>
+    <div><b>Find a class</b><span>See age, day and price. No account needed.</span></div>
     <div><b>Choose how to book</b><span>A single class, a class pass, camp days or a semester.</span></div>
-    <div><b>Who’s coming + forms</b><span>Waiver, medical, pickup, signed once per child. Checkout waits until they’re done.</span></div>
-    <div><b>Pay + confirmed</b><span>Account made at checkout with just an email. One policy, receipt, what to bring. Online payments switch on after launch, quoted separately.</span></div>
+    <div><b>Who’s coming + forms</b><span>Signed once per child, before checkout.</span></div>
+    <div><b>Pay + confirmed</b><span>Just an email at checkout. Online payments quoted separately.</span></div>
   </div>
   <div class="sh"><h2>Sign-in and forms</h2><span class="cap">How families get in, and how you know they’re ready</span></div>
   <div class="bento">
-    <div class="tile"><p class="eyebrow">New families</p><h3>Sign up while they pay</h3><p class="cap">No account wall. They browse first, then add just an email at checkout. That becomes their family account.</p></div>
-    <div class="tile"><p class="eyebrow">Returning families</p><h3>Sign in with an email link</h3><p class="cap">No password to forget. Their kids, forms and past bookings are already there, so the next sign-up is faster.</p></div>
-    <div class="tile"><p class="eyebrow">For you</p><h3>Forms status in your Room</h3><p class="cap">Every child on a roster shows Forms ✓ or exactly what’s missing. Families get a reminder before forms expire for the new season.</p></div>
+    <div class="tile"><p class="eyebrow">New families</p><h3>Sign up while they pay</h3><p class="cap">Browse first. Add an email at checkout.</p></div>
+    <div class="tile"><p class="eyebrow">Returning families</p><h3>Sign in with an email link</h3><p class="cap">No password. Everything is already there.</p></div>
+    <div class="tile"><p class="eyebrow">For you</p><h3>Forms status in your Room</h3><p class="cap">Every child shows Forms ✓ or what’s missing.</p></div>
     <div class="tile s2 famdb">
       <p class="eyebrow" style="color:var(--signal)">Family database</p>
       <h3>Every family’s info in one place</h3>
-      <p class="cap">One private database: parents, kids, emergency contacts, medical and allergy notes, signed forms, bookings and payments. The site, forms and your Room all read from it. Only your team can see it.</p>
+      <p class="cap">Parents, kids, forms and bookings in one private place. Only your team can see it.</p>
       <label class="sr" for="famq">Search families</label>
       <div class="famsearch"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="famq" type="search" placeholder="Search a family, child or class…" autocomplete="off"></div>
       <div class="famgrid">
@@ -554,13 +623,78 @@ footer{padding:32px 0 48px;font-size:12px;color:var(--mute)}
       <p class="famnone" hidden>No families match that search.</p>
       <p class="famnote">Sample families for illustration</p>
     </div>
-    <div class="tile tex"><p class="eyebrow" style="color:var(--signal)">Phase 2 · Smart Scheduler</p><h3>Then iClassPro goes away</h3><p class="cap" style="color:rgba(255,255,255,.9)">Your season, levels, capacity, waitlists and coach rosters in one scheduler built for circus arts. It flags conflicts and suggests changes. You approve.</p></div>
+    <div class="tile tex"><p class="eyebrow" style="color:var(--signal)">Phase 2 · Smart Scheduler</p><h3>Then iClassPro goes away</h3><p class="cap" style="color:rgba(255,255,255,.9)">A scheduler built for circus arts. You approve every change.</p></div>
   </div>
-  <div class="tile hero ember close"><p class="cap">Next step · FLOW</p><h2>We design and build the fixes with you<span class="pd">.</span></h2><p class="cap">What are you making room for?</p><a href="/cirques-experience/proposal#proposal" class="btnp" style="align-self:flex-start">Read the proposal →</a><p class="cap">marcoscuellar@elipangroup.com · makingcuepa.com</p></div>
+  <div class="tile hero ember close"><p class="cap">Next step · FLOW</p><h2>We design and build the fixes with you<span class="pd">.</span></h2><p class="cap">What are you making room for?</p><a href="/cirques-experience/proposal#proposal" target="_blank" rel="noopener" class="btnp" style="align-self:flex-start">Read the proposal →</a><p class="cap">marcoscuellar@elipangroup.com · makingcuepa.com</p></div>
 </section>
 
-<footer>Source: live pages on cirquesexperience.org and the iClassPro portal, November 13, 2026. The full UX Audit report, with method, evidence and sources, is available on request.<br>Confidential. This audit may not be copied, shared or used in any way without written permission from ELIPAN GROUP LLC.<br>CUEPA by ELIPAN GROUP · © 2026 ELIPAN GROUP LLC. All rights reserved.</footer>
+<section class="view" id="v-security" data-v="security">
+  <div class="greet">
+    <p class="eyebrow">Security, privacy &amp; the law</p>
+    <h1>Making room for peace of mind<span class="pd">.</span><br><span>Simple steps to keep your families’ information safe.</span></h1>
+    <p class="prep">Added December 9, 2026 · Laws checked against current federal and Illinois rules</p>
+  </div>
+
+  <div class="bento">
+    <div class="tile"><span class="big">4</span><span class="cap">systems hold family names, emails and kids’ details today, each with its own logins</span><a class="cap" href="#f-05">F-05 →</a></div>
+    <div class="tile"><span class="big">3</span><span class="cap">pages to add: privacy, terms and waivers, in your wording</span><a class="cap" href="#f-03">F-03 →</a></div>
+    <div class="tile hero ember"><p class="cap">Why it matters</p><h2>Medical and allergy notes are the most sensitive thing you hold<span class="pd">.</span></h2><p class="cap">The Illinois Personal Information Protection Act (815 ILCS 530) lists medical information as protected personal information.</p></div>
+  </div>
+
+  <div class="sh"><h2>Where security can get stronger<span class="pd">.</span></h2><span class="cap">From the public site and sign-up paths</span></div>
+  <div class="rk">
+    <div><span class="fid">S-01</span><span><b>Medical and emergency info comes in after payment</b><p>Today the most sensitive details arrive last, on a separate form, and it isn’t clear where they’re kept or who can open them. Under the Illinois Personal Information Protection Act (815 ILCS 530), medical information is protected: it must be kept reasonably secure, and families must be told if it is breached. <a class="fid" href="#f-02">F-02</a></p></span><span class="sev critical"><i aria-hidden="true">◆</i>Start here</span></div>
+    <div><span class="fid">S-02</span><span><b>Family info lives in four systems</b><p>iClassPro, Wix Store, Wix Events and RegFox each keep their own copy of parents and kids. That’s four sets of logins to keep track of, including for staff who have moved on. <a class="fid" href="#f-05">F-05</a></p></span><span class="sev high"><i aria-hidden="true">▲</i>Next</span></div>
+    <div><span class="fid">S-03</span><span><b>A privacy policy would round things out</b><p>A short page tells families what you collect, why, and how long you keep it. The “Do Not Sell” link in the footer is ready to point to it. <a class="fid" href="#f-03">F-03</a></p></span><span class="sev high"><i aria-hidden="true">▲</i>Next</span></div>
+    <div><span class="fid">S-04</span><span><b>Checkout shows a different name and address</b><p>Seeing “Chicago Wheel JAM” at payment can make families pause. One consistent name also helps them spot anything that isn’t really you. <a class="fid" href="#f-04">F-04</a></p></span><span class="sev high"><i aria-hidden="true">▲</i>Next</span></div>
+    <div><span class="fid">S-05</span><span><b>Bookings run through personal phones and inboxes</b><p>Moving party deposits and event details into one shared place keeps them safer and easier for your team to find. <a class="fid" href="#f-09">F-09</a> <a class="fid" href="#f-11">F-11</a></p></span><span class="sev medium"><i aria-hidden="true">●</i>Soon</span></div>
+  </div>
+
+  <div class="sh"><h2>Where privacy can get clearer<span class="pd">.</span></h2><span class="cap">What families are told, and what they agree to</span></div>
+  <div class="rk">
+    <div><span class="fid">P-01</span><span><b>A privacy policy for families</b><p>There isn’t a page yet that explains what Cirques collects about kids, why, who receives it, and how long it’s kept. <a class="fid" href="#f-03">F-03</a></p></span><span class="sev critical"><i aria-hidden="true">◆</i>Start here</span></div>
+    <div><span class="fid">P-02</span><span><b>The “Do Not Sell” link needs a destination</b><p>The footer link is there but doesn’t open a page yet. Pointing it to the new policy closes the loop. <a class="fid" href="#f-03">F-03</a></p></span><span class="sev critical"><i aria-hidden="true">◆</i>Start here</span></div>
+    <div><span class="fid">P-03</span><span><b>Kids’ medical info needs one protected home</b><p>Allergy, medical and emergency details come in on a separate form after payment. The Illinois Personal Information Protection Act (815 ILCS 530) lists medical information as protected personal information. <a class="fid" href="#f-02">F-02</a></p></span><span class="sev high"><i aria-hidden="true">▲</i>Next</span></div>
+    <div><span class="fid">P-04</span><span><b>A photo release for the photos you share</b><p>The site shares wonderful photos of kids. A signed release gives you a clear record that parents said yes. <a class="fid" href="#f-03">F-03</a></p></span><span class="sev high"><i aria-hidden="true">▲</i>Next</span></div>
+    <div><span class="fid">P-05</span><span><b>Let families know which tools hold their info</b><p>iClassPro, Wix and RegFox each collect parent and kid details. A short note, plus a set time for deleting old records, makes that clear. <a class="fid" href="#f-05">F-05</a></p></span><span class="sev high"><i aria-hidden="true">▲</i>Next</span></div>
+  </div>
+
+  <div class="sh"><h2>What CUEPA builds in<span class="pd">.</span></h2><span class="cap">Protection that runs in the background</span></div>
+  <div class="bento">
+    <div class="tile"><p class="eyebrow">One safe place</p><h3>A private family database</h3><p class="cap">One encrypted home. Team only.</p></div>
+    <div class="tile"><p class="eyebrow">Your own key</p><h3>Everyone signs in as themselves</h3><p class="cap">2-step sign-in. Access ends in one click.</p></div>
+    <div class="tile"><p class="eyebrow">Need to know</p><h3>Coaches see what they need</h3><p class="cap">Their class only.</p></div>
+    <div class="tile"><p class="eyebrow">Cards stay out</p><h3>Card numbers never touch your system</h3><p class="cap">Secure checkout. Nothing stored.</p></div>
+    <div class="tile"><p class="eyebrow">A clear record</p><h3>Who, when, what happened</h3><p class="cap">Who and when. Never the content.</p></div>
+    <div class="tile"><p class="eyebrow">Ready, just in case</p><h3>A plan if something goes wrong</h3><p class="cap">Written before you need it.</p></div>
+    <div class="tile s3 cool"><p class="eyebrow">Human in the middle</p><p style="font-size:15px;color:var(--ink)">CUEPA prepares. Your team approves.</p></div>
+  </div>
+
+  <div class="sh"><h2>The laws that apply<span class="pd">.</span></h2><span class="cap">Checked December 2026</span></div>
+  <table class="law">
+    <caption class="sr">Laws and rules, what they ask, where Cirques stands today and with CUEPA</caption>
+    <thead><tr><th scope="col">Law or rule</th><th scope="col">What it asks</th><th scope="col">Today</th><th scope="col">With CUEPA</th></tr></thead>
+    <tbody>
+      <tr><td><b>Illinois Personal Information Protection Act</b><small>815 ILCS 530</small></td><td>Keep personal data reasonably secure and dispose of it safely. If it’s breached, tell affected families, and the Attorney General if more than 500 Illinois residents are affected. Medical information is covered.</td><td><span class="st gap">▲ To do</span>Data lives in four systems and on paper; a breach plan isn’t written yet.</td><td><span class="st ok">✓ Covered</span>One encrypted database, access log and a breach plan.</td></tr>
+      <tr><td><b>Waivers, photo release, medical consent</b><small>Illinois law · your insurer</small></td><td>Signed, dated forms on file for every child before they participate.</td><td><span class="st crit">◆ To add</span>Not on the site yet; today they come in after payment.</td><td><span class="st ok">✓ Covered</span>Signed online before checkout, in your wording.</td></tr>
+      <tr><td><b>PCI DSS v4.0.1</b><small>Card industry rules · in force since March 31, 2025</small></td><td>Protect card data. The simplest path: let a compliant processor host the checkout, and use 2-step sign-in on payment accounts.</td><td><span class="st gap">▲ Check</span>Four different checkouts to confirm.</td><td><span class="st ok">✓ Covered</span>One processor-hosted checkout. No card data stored.</td></tr>
+      <tr><td><b>COPPA (children’s online privacy)</b><small>FTC · amended rule, compliance date April 22, 2026</small></td><td>Applies when a site collects information directly from children under 13: parent notice and consent, a written data retention policy, a security program.</td><td><span class="st watch">● Confirm</span>Lower risk if only parents fill in forms. To confirm.</td><td><span class="st ok">✓ Covered</span>Parents fill in everything. Retention policy posted.</td></tr>
+      <tr><td><b>Website accessibility</b><small>ADA · WCAG 2.1 AA</small></td><td>People using screen readers or keyboards can use the site and sign up.</td><td><span class="st gap">▲ To do</span>Images need short descriptions.</td><td><span class="st ok">✓ Covered</span>Built to WCAG 2.1 AA. <a class="fid" href="#f-16">F-16</a></td></tr>
+      <tr><td><b>Illinois consumer privacy bills</b><small>2026 session · e.g. SB 2875</small></td><td>Proposed rights to see, correct and delete personal data. None passed as of the latest action we found.</td><td><span class="st watch">● Watch</span>Not law yet.</td><td><span class="st ok">✓ Ready</span>We track changes; the database already supports see, correct and delete.</td></tr>
+    </tbody>
+  </table>
+  <p class="ipnote" role="note"><b>You know the legal side best.</b> This is the technical side. You set the wording for the privacy policy, waiver and photo release.</p>
+</section>
+
+<p class="cap" style="padding:24px 0 0">Source: live pages on cirquesexperience.org and the iClassPro portal, November 13, 2026. Security, privacy &amp; the law added December 9, 2026. The full report, with method, evidence and sources, is available on request.</p>
 </main>
+<footer class="band">
+  <div class="wrap">
+    <h2>What are you making room for?</h2>
+    <p><svg class="lg" viewBox="0 -2235 11109 2980" role="img" aria-label="CUEPA"><g transform="translate(-305.1,-2540.0) scale(17.95)"><path d="M155.2 146.3 A72 72 0 1 1 155.2 53.7 A17 17 0 0 1 129.1 75.6 A38 38 0 1 0 129.1 124.4" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/></g><rect x="3385" y="-1937" width="80" height="2384" fill="currentColor" opacity=".35"/><path transform="translate(4104.5,0)" d="M788 20C1225 20 1446 -290 1466 -544H1056C1036 -417 946 -332 798 -332C600 -332 486 -471 486 -744C486 -1004 597 -1158 800 -1158C950 -1158 1038 -1073 1054 -946H1464C1427 -1306 1159 -1510 788 -1510C387 -1510 70 -1242 70 -744C70 -249 379 20 788 20ZM2269 18C2652 18 2913 -195 2913 -536V-1490H2509V-570C2509 -431 2409 -332 2269 -332C2131 -332 2031 -431 2031 -570V-1490H1627V-536C1627 -195 1884 18 2269 18ZM3105 0H4175V-326H3509V-594H4123V-912H3509V-1164H4179V-1490H3105ZM4360 0H4764V-442H4988C5328 -442 5556 -642 5556 -962C5556 -1280 5334 -1490 5002 -1490H4360ZM4764 -756V-1166H4906C5049 -1166 5134 -1091 5134 -962C5134 -836 5049 -756 4906 -756ZM5468 0H5920L6002 -286H6460L6546 0H7004L6503 -1490H5951ZM6088 -588C6140 -770 6182 -964 6223 -1159C6268 -964 6316 -770 6370 -588Z" fill="currentColor"/></svg>CUEPA by ELIPAN GROUP<br>Marcos Cuellar · marcoscuellar@elipangroup.com</p>
+  </div>
+  <div class="legal conf" role="note" aria-label="Confidential"><svg aria-hidden="true"><use href="#t-lock"/></svg><span><b>Confidential.</b> Prepared by CUEPA by ELIPAN GROUP LLC for Cirques Experience, for your review only. Please don’t copy, share or use it without our written permission. © 2026 ELIPAN GROUP LLC. All rights reserved.</span></div>
+</footer>
 
 <script>
 (function(){
