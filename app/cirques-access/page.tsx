@@ -20,39 +20,31 @@ function greeting() {
   return "Good evening";
 }
 
-const GLOW = "radial-gradient(55% 75% at 12% 8%,rgba(45,212,191,.30),transparent 62%),radial-gradient(50% 70% at 88% 18%,rgba(14,116,144,.60),transparent 66%),radial-gradient(65% 80% at 70% 105%,rgba(15,118,110,.50),transparent 62%),radial-gradient(45% 60% at 6% 96%,rgba(14,116,144,.40),transparent 60%),#0A1216";
-const BTN = "radial-gradient(160px 80px at 10% 0%,rgba(45,212,191,.45),transparent 70%),radial-gradient(220px 90px at 85% 15%,rgba(14,116,144,.85),transparent 70%),radial-gradient(200px 70px at 50% 130%,rgba(15,118,110,.7),transparent 70%),#0A1216";
-const BTN_HOVER = "radial-gradient(160px 80px at 10% 0%,rgba(45,212,191,.6),transparent 70%),radial-gradient(220px 90px at 85% 15%,rgba(14,116,144,.95),transparent 70%),radial-gradient(200px 70px at 50% 130%,rgba(15,118,110,.85),transparent 70%),#0A1216";
-const GRAIN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 const css = `
 .sx,.sx *{box-sizing:border-box}
-.sx{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#FFFFFF;color:#080B0F;font-family:'Inter',system-ui,sans-serif}
-.sx-glow{position:relative;overflow:hidden;background:${GLOW};color:#FFFFFF;display:flex;flex-direction:column;padding:28px clamp(24px,5vw,80px) 40px}
-.sx-glow::after{content:"";position:absolute;inset:0;background-image:${GRAIN};opacity:.16;mix-blend-mode:overlay;pointer-events:none}
-.sx-glow>*{position:relative;z-index:1}
+.sx{min-height:100vh;display:flex;flex-direction:column;color:#080B0F;font-family:'Inter',system-ui,sans-serif!important;background:radial-gradient(60% 50% at 0% 70%,rgba(14,116,144,.22) 0%,rgba(247,248,248,0) 70%),radial-gradient(50% 45% at 100% 30%,rgba(45,212,191,.22) 0%,rgba(247,248,248,0) 70%),#F7F8F8}
+.sx *{font-family:'Inter',system-ui,sans-serif!important}
+.sx-top{padding:28px clamp(20px,5vw,56px)}
 .sx-brand{display:inline-grid;justify-items:end;width:fit-content;text-decoration:none;line-height:1}
-.sx-by{font-weight:500;text-transform:uppercase;letter-spacing:.2em;margin-right:-.2em;font-size:8px;margin-top:5px;color:#9AA4A4;white-space:nowrap}
-.sx-hello{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:40px 0}
-.sx-day{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2DD4BF}
-.sx-hello h1{margin:0;font-size:clamp(40px,5vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.0;text-wrap:balance}
-.sx-hello h1 .dot{color:#2DD4BF}
-.sx-hello p{margin:0;font-size:19px;line-height:1.55;color:#FFFFFF;max-width:38ch}
-.sx-side{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px 28px}
-.sx-card{width:min(460px,100%);background:#FFFFFF;border-radius:24px;padding:32px;display:grid;gap:12px;box-shadow:0 18px 50px rgba(8,11,15,.14)}
-.sx-lead{margin:0 0 4px;font-size:15px;font-weight:600}
-.sx-card label{font-size:12.5px;font-weight:600;color:#5E6670}
-.sx-card input[type=password]{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:0;background:#FFFFFF;color:#080B0F;box-shadow:0 2px 9px rgba(0,0,0,.10);outline:none}
-.sx-card input[type=password]:focus{outline:2px solid #0F766E}
-.sx-card button{margin-top:6px;min-height:50px;border:0;border-radius:12px;background:${BTN};color:#FFFFFF;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 22px rgba(10,18,22,.35);transition:transform .2s}
-.sx-card button:hover{background:${BTN_HOVER};transform:translateY(-1px)}
-.sx-card button:focus-visible{outline:2px solid #0F766E;outline-offset:3px}
+.sx-by{font-weight:500;text-transform:uppercase;letter-spacing:.2em;margin-right:-.2em;font-size:8px;margin-top:5px;color:#5E6670;white-space:nowrap}
+.sx-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 48px;text-align:center}
+.sx-day{margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0F766E}
+.sx-mid h1{margin:0;font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05;text-wrap:balance;max-width:16ch;color:#080B0F}
+.sx-mid h1 .dot{color:#0F766E}
+.sx-sub{margin:16px 0 40px;font-size:17px;line-height:1.55;color:#5E6670;max-width:40ch}
+.sx-card{width:min(420px,100%);background:#FFFFFF;border-radius:26px;padding:32px;display:grid;gap:12px;text-align:left;box-shadow:0 2px 4px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.10)}
+.sx-card label{font-size:13px;font-weight:600;color:#5E6670}
+.sx-card input[type=password]{font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:0;background:#F7F8F8;color:#080B0F;outline:none}
+.sx-card input[type=password]:focus{outline:2px solid #0E7490;outline-offset:2px}
+.sx-card button{margin-top:4px;min-height:48px;border:0;border-radius:8px;background:radial-gradient(70% 140% at 92% 0%,rgba(196,122,62,.55) 0%,rgba(196,122,62,0) 100%),radial-gradient(80% 160% at 0% 100%,rgba(15,118,110,.9) 0%,rgba(15,118,110,0) 100%),#0E7490;color:#FFFFFF;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(8,11,15,.18),0 6px 14px rgba(8,11,15,.18)}
+.sx-card button:hover{background:radial-gradient(70% 140% at 92% 0%,rgba(196,122,62,.65) 0%,rgba(196,122,62,0) 100%),radial-gradient(80% 160% at 0% 100%,rgba(15,118,110,.95) 0%,rgba(15,118,110,0) 100%),#0B5F76}
+.sx-card button:focus-visible{outline:3px solid #0E7490;outline-offset:3px}
 .sx-err{margin:0;font-size:14px;line-height:1.45;color:#B42318}
-.sx-help{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#5E6670}
+.sx-help{margin:4px 0 0;font-size:13px;line-height:1.5;color:#5E6670}
 .sx-help a{color:#0F766E;font-weight:600}
-.sx-foot{margin:28px 0 0;font-size:12px;color:#5E6670;text-align:center}
-@media (max-width:860px){.sx{grid-template-columns:minmax(0,1fr)}.sx-hello{padding:28px 0 8px}.sx-hello h1{font-size:clamp(32px,9vw,44px)}.sx-side{padding:0 20px 28px;margin-top:-24px}}
-@media (prefers-reduced-motion:reduce){.sx-card button,.sx-card button:hover{transition:none;transform:none}}
+.sx-foot{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px 28px;font-size:12px;color:#5E6670}
+.sx-foot svg{width:14px;height:14px;flex:none;color:#0F766E}
 `;
 
 const clientGreeting = `(function(){try{var h=new Date().getHours(),p=h<5?"Good evening":h<12?"Good morning":h<17?"Good afternoon":"Good evening";var g=document.getElementById("sx-greet");if(g)g.textContent=p;var d=document.getElementById("sx-day");if(d)d.textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}catch(e){}})();`;
@@ -64,27 +56,24 @@ export default async function CirquesAccess({searchParams}: {searchParams: Promi
   return (
     <main className="sx">
       <style dangerouslySetInnerHTML={{__html: css}}/>
-      <section className="sx-glow">
-        <Link href="/" className="sx-brand" aria-label="CUEPA by ELIPAN GROUP, home"><Logo size={16}/><span className="sx-by" aria-hidden="true">By ELIPAN GROUP</span></Link>
-        <div className="sx-hello">
-          <p className="sx-day" id="sx-day" suppressHydrationWarning>{day}</p>
-          <h1><span id="sx-greet" suppressHydrationWarning>{greeting()}</span>, Team Cirques Experience<span className="dot">.</span></h1>
-          <p>We are looking forward to supporting you and making room for what matters most.</p>
-        </div>
+      <header className="sx-top">
+        <Link href="/" className="sx-brand" aria-label="CUEPA by ELIPAN GROUP, home"><Logo dark size={14}/><span className="sx-by" aria-hidden="true">By ELIPAN GROUP</span></Link>
+      </header>
+      <section className="sx-mid">
+        <p className="sx-day" id="sx-day" suppressHydrationWarning>{day}</p>
+        <h1><span id="sx-greet" suppressHydrationWarning>{greeting()}</span>, Cirques Experience<span className="dot">.</span></h1>
+        <p className="sx-sub">Your proposal and audit are ready.</p>
         <script dangerouslySetInnerHTML={{__html: clientGreeting}}/>
-      </section>
-      <section className="sx-side">
         <form className="sx-card" method="post" action="/api/cirques-access">
           <input type="hidden" name="next" value={next}/>
-          <p className="sx-lead">Sign in to your audit review.</p>
           <label htmlFor="cx-pw">Password</label>
           <input id="cx-pw" name="password" type="password" required autoComplete="current-password" autoFocus/>
           {sp.wrong ? <p role="alert" className="sx-err">That password didn’t work. Try again.</p> : null}
-          <button type="submit">Sign in →</button>
-          <p className="sx-help">Need the password? Email <a href="mailto:marcoscuellar@elipangroup.com">marcoscuellar@elipangroup.com</a></p>
+          <button type="submit">Open →</button>
+          <p className="sx-help">Need the password? <a href="mailto:marcoscuellar@elipangroup.com">Email Marcos</a></p>
         </form>
-        <p className="sx-foot">Private to Cirques Experience · CUEPA by ELIPAN GROUP</p>
       </section>
+      <p className="sx-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Confidential · Private to Cirques Experience · CUEPA by ELIPAN GROUP</p>
     </main>
   );
 }
