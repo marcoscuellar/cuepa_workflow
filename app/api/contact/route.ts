@@ -45,18 +45,28 @@ export async function POST(req: Request) {
 
   // A signer gets their own copy of what they signed; the Room
   // Conversation form sends no copyTo and behaves exactly as before.
+  // CUEPA's copy goes first and on its own, so a problem with the signer's
+  // address can never stop CUEPA from hearing about a signature.
   const copyTo = (body.copyTo ?? "").trim().slice(0, 320);
-  const to = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(copyTo) && copyTo !== TO ? [TO, copyTo] : [TO];
-
-  const res = await fetch("https://api.resend.com/emails", {
+  const send = (to: string[], replyTo: string) => fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {Authorization: `Bearer ${key}`, "Content-Type": "application/json"},
-    body: JSON.stringify({from: FROM, to, reply_to: email, subject, html})
+    body: JSON.stringify({from: FROM, to, reply_to: replyTo, subject, html})
   });
 
+  const res = await send([TO], email);
   if (!res.ok) {
     console.error("Contact form: Resend returned", res.status, await res.text().catch(() => ""));
     return Response.json({error: "We couldn't send that just now. Please try again."}, {status: 502});
+  }
+
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(copyTo) && copyTo.toLowerCase() !== TO.toLowerCase()) {
+    const copy = await send([copyTo], TO).catch(() => null);
+    if (!copy || !copy.ok) {
+      console.error("Contact form: signer copy not sent", copy?.status, await copy?.text().catch(() => ""));
+      return Response.json({ok: true, copySent: false});
+    }
+    return Response.json({ok: true, copySent: true});
   }
   return Response.json({ok: true});
 }

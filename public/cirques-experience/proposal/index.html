@@ -184,6 +184,26 @@ details[open] summary::after{content:"–"}
 .abtn svg{width:18px;height:18px}
 .athanks{display:none;font-size:14px;font-weight:600;color:#2DD4BF}
 .athanks.on{display:block}
+.decide.signing{flex-direction:column!important;align-items:stretch}
+.sign{display:grid;gap:14px;width:100%;max-width:640px;margin-top:6px}
+.sign .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.sign .row2{grid-template-columns:1fr}}
+.sign label.f{display:grid;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+.sign label.f small{font-weight:500;color:rgba(255,255,255,.6)}
+.sign input[type=text],.sign input[type=email]{min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:16px}
+.sign input[type=text]:focus,.sign input[type=email]:focus{outline:2px solid #2DD4BF;outline-offset:2px;border-color:transparent}
+.sign .sigf input{font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:24px;letter-spacing:.01em}
+.sign .help{font-size:12px;font-weight:500;color:rgba(255,255,255,.6)}
+.sign .tick{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:rgba(255,255,255,.88);cursor:pointer}
+.sign .tick input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#2DD4BF}
+.sign button.abtn{border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:700;width:fit-content}
+.sign button.abtn[disabled]{opacity:.6;cursor:wait}
+.sign .err{margin:0;font-size:14px;font-weight:600;color:#FCA5A5}
+.sign .fine{margin:0;font-size:13px;color:rgba(255,255,255,.65);max-width:60ch}
+.signed{display:grid;gap:8px;max-width:640px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.9)}
+.signed b.h{font-size:22px;color:#fff}
+.signed .meta{font-size:13px;color:rgba(255,255,255,.65)}
+.signed a{color:#2DD4BF}
 .addon{display:inline-flex;align-items:center;gap:8px;width:fit-content;background:#080B0F;color:#2DD4BF;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:999px;box-shadow:none}
 .addon svg{width:16px;height:16px}
 .helpgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -752,12 +772,22 @@ body:not(.light) .k-mute{color:#B4BCBF}
     </div>
   </div>
 
-  <div class="tile hero ember decide">
-    <div><div class="ic"><i><svg><use href="#i-ok"/></svg></i>Your decision</div><h2>Ready to make room?</h2><p class="k-mute" style="font-size:15px;max-width:52ch">Approve and we start on your forms right away.</p></div>
-    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
-      <a class="abtn" id="approveBtn" target="_blank" rel="noopener" href="mailto:marcoscuellar@elipangroup.com?subject=Approved%3A%20Cirques%20Experience%20website%20proposal&amp;body=Hi%20Marcos%2C%0A%0AWe%20approve%20the%20website%20proposal%20(Estimate%20%23113).%20Please%20send%20the%20first%20invoice%20so%20we%20can%20get%20started.%0A%0AAdd%20the%20document%20add-on%3F%20(yes%20%2F%20no)%3A%20%0A%0AThanks%2C%0A"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve the proposal</a>
-      <span class="athanks" id="approveThanks" aria-live="polite">Your email is ready. Hit send and we'll confirm and send your first invoice.</span>
-    </div>
+  <div class="tile hero ember decide signing" id="signBox">
+    <div><div class="ic"><i><svg><use href="#i-ok"/></svg></i>Your decision</div><h2>Ready to make room?</h2><p class="k-mute" style="font-size:15px;max-width:56ch">Sign below to approve the website proposal (Estimate #113). We both get a dated copy, and we start on your forms right away.</p></div>
+    <form class="sign" id="signForm" novalidate>
+      <div class="row2">
+        <label class="f">Full name<input type="text" id="sgName" autocomplete="name" required></label>
+        <label class="f">Title <small>(optional)</small><input type="text" id="sgRole" autocomplete="organization-title"></label>
+      </div>
+      <label class="f">Email <small>Your copy of the signed proposal goes here.</small><input type="email" id="sgEmail" autocomplete="email" required></label>
+      <label class="f sigf">Signature <small>Type your full name to sign.</small><input type="text" id="sgSig" autocomplete="off" spellcheck="false" aria-describedby="sgHelp" required><span class="help" id="sgHelp">Enter your full name first.</span></label>
+      <label class="tick"><input type="checkbox" id="sgDocs"><span>Add the everyday documents add-on. We'll add it to your quote.</span></label>
+      <label class="tick"><input type="checkbox" id="sgConsent" required><span>I intend this typed signature to be my electronic signature, I agree to do business electronically, and I have the authority to approve this proposal for Cirques Experience.</span></label>
+      <p class="err" id="sgErr" role="alert" hidden></p>
+      <button type="submit" class="abtn" id="sgGo"><svg aria-hidden="true"><use href="#i-ok"/></svg>Sign and approve the proposal</button>
+      <p class="fine">Nothing is charged here. The first invoice ($2,250) follows once you sign.</p>
+    </form>
+    <div class="signed" id="signDone" role="status" aria-live="polite" hidden></div>
   </div>
 </section>
 
@@ -893,7 +923,53 @@ body:not(.light) .k-mute{color:#B4BCBF}
   function renderStep(n){sb.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.step===n))});mocks.forEach(function(m){m.hidden=(+m.dataset.m!==n)});var st=steps[n];panel.innerHTML='';var eb=document.createElement('div');eb.className='eb';eb.style.cssText='font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)';eb.textContent='Step '+(n+1)+' of 4';var h=document.createElement('h3');h.style.cssText='font-size:26px;font-weight:700;letter-spacing:-.03em';h.textContent=st[0];var p=document.createElement('p');p.className='k-mute';p.textContent=st[1];var sub=document.createElement('b');sub.style.fontSize='14px';sub.textContent='How it works';var ol=document.createElement('ol');ol.className='howlist';st[2].forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li)});var nav=document.createElement('div');nav.className='stepnav';var bk=document.createElement('button');bk.textContent='Back';bk.disabled=n===0;bk.addEventListener('click',function(){renderStep(n-1);var f=panel.querySelector('.stepnav button:not([disabled])');if(f)f.focus()});var nx=document.createElement('button');nx.className='pr';nx.textContent=n===3?'Start over':'Next step';nx.addEventListener('click',function(){renderStep(n===3?0:n+1);var f=panel.querySelector('.stepnav .pr');if(f)f.focus()});nav.appendChild(bk);nav.appendChild(nx);panel.appendChild(eb);panel.appendChild(h);panel.appendChild(p);panel.appendChild(sub);panel.appendChild(ol);var w=st[3];var win=document.createElement('div');win.className='win';[['Today',w[0],'b'],['With the new site',w[1],'n'],['For your team',w[2],'t']].forEach(function(r){var d=document.createElement('div');d.className='wr '+r[2];var l=document.createElement('span');l.textContent=r[0];var t=document.createElement('p');t.textContent=r[1];d.appendChild(l);d.appendChild(t);win.appendChild(d)});panel.appendChild(win);if(st[4]){var nt=document.createElement('p');nt.className='k-mute';nt.style.fontSize='13px';nt.textContent=st[4];panel.appendChild(nt)}panel.appendChild(nav)}
   sb.forEach(function(b){b.addEventListener('click',function(){renderStep(+b.dataset.step)})});renderStep(0);
 
-  var ab=document.getElementById('approveBtn');if(ab)ab.addEventListener('click',function(){document.getElementById('approveThanks').classList.add('on')});
+  // e-sign: approve the website proposal (Estimate #113)
+  (function(){
+    var f=document.getElementById('signForm');if(!f)return;
+    var CONTACT='marcoscuellar@elipangroup.com';
+    var TITLE='Cirques Experience website proposal (Estimate #113)';
+    var VERSION='Website proposal v1, Dec 12, 2026';
+    var TERMS=[
+      ['Scope','Phase 1 website: a new public website, class sign-up (a class, a pass, camp days or a semester), online paperwork with every form signed before payment, and everything connected to the Cirques Experience Room.'],
+      ['Order of work','Compliance forms and onboarding first (about one week), then design and build, your review, and launch.'],
+      ['Investment','$4,500 ($6,000 less the $1,500 first-clients credit).'],
+      ['Payment','50% ($2,250) to start, 30% ($1,350), and 20% ($900) at launch.'],
+      ['Not included','Phase 2 (Smart Scheduler) and online tuition payments are quoted separately. The liability waiver, photo release and medical forms stay yours to write.'],
+      ['Valid until','December 31, 2026.'],
+      ['Confidential','The audits and this proposal belong to CUEPA by ELIPAN GROUP LLC and may not be copied, shared or used without written permission.']
+    ];
+    var $=function(id){return document.getElementById(id)};
+    var box=$('signBox'),done=$('signDone'),err=$('sgErr'),go=$('sgGo'),help=$('sgHelp');
+    var norm=function(v){return v.trim().replace(/\s+/g,' ').toLowerCase()};
+    var expired=Date.now()>Date.parse('2027-01-01T06:00:00Z');
+    function say(nodes){done.textContent='';nodes.forEach(function(n){var el=document.createElement(n[0]);if(n[2])el.className=n[2];if(n[3]){el.href=n[3]}el.textContent=n[1];done.appendChild(el)});f.hidden=true;done.hidden=false}
+    var prev=null;try{prev=localStorage.getItem('cirq-signed')}catch(_){}
+    if(prev){say([['b','Signed. Thank you.','h'],['p','You signed this proposal on '+new Date(prev).toLocaleString('en-US',{dateStyle:'full',timeStyle:'short',timeZone:'America/Chicago'})+'. Your copy went to the email you entered.']]);return}
+    if(expired){say([['b','This estimate has expired.','h'],['p','Estimate #113 was valid until December 31, 2026. Email '+CONTACT+' and we’ll send an updated one.']]);return}
+    function upd(){var n=$('sgName').value.trim();help.textContent=n?'Type “'+n+'” exactly as above.':'Enter your full name first.'}
+    $('sgName').addEventListener('input',upd);
+    f.addEventListener('input',function(){if(!err.hidden){err.hidden=true}});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();if(go.disabled)return;
+      var name=$('sgName').value.trim(),role=$('sgRole').value.trim(),email=$('sgEmail').value.trim(),sig=$('sgSig').value.trim();
+      var bad=!name?'Please enter your full name.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'Please enter a valid email.':(!sig||norm(sig)!==norm(name))?'Your typed signature needs to match your full name exactly.':!$('sgConsent').checked?'Please tick the box to agree to sign electronically.':'';
+      if(bad){err.textContent=bad;err.hidden=false;return}
+      var at=new Date(),stamp=at.toISOString();
+      var readable=at.toLocaleString('en-US',{dateStyle:'full',timeStyle:'long',timeZone:'America/Chicago'});
+      var docs=$('sgDocs').checked?'Yes':'No';
+      var record=[TITLE,'Agreement version: '+VERSION,'','SIGNED BY','Name: '+name,role?'Title: '+role:null,'Organization: Cirques Experience','Email: '+email,'Typed signature: '+sig,'Signed at: '+readable,'Timestamp (UTC): '+stamp,'Everyday documents add-on: '+docs,'','CONSENT','The signer confirmed they intend this typed signature to be their electronic signature,','that they agree to do business electronically, and that they have authority to approve','this proposal on behalf of Cirques Experience.','','TERMS AGREED'].filter(function(l){return l!==null}).concat(TERMS.map(function(t){return t[0]+': '+t[1]})).join('\n');
+      go.disabled=true;go.lastChild.textContent='Signing…';
+      fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,subject:'Signed: '+TITLE,note:record,copyTo:email})})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(b){return {ok:r.ok,b:b}})})
+        .then(function(x){
+          if(x.ok){err.hidden=true;say([['b','Signed. Thank you.','h'],['p','Marcos will be in touch within one business day with your first invoice, and we start on your forms right away.'],['p',x.b.copySent===false?'Your signature reached us. Your copy didn’t send just now, so Marcos will email it to you.':'A copy of what you signed is on its way to '+email+'.'],['p','Signed '+readable+'.','meta']]);try{localStorage.setItem('cirq-signed',stamp)}catch(_){}}
+          else fail(x.b&&x.b.error)
+        })
+        .catch(function(){fail()})
+        .then(function(){go.disabled=false;go.lastChild.textContent='Sign and approve the proposal'});
+      function fail(m){err.textContent=(m||'Something went wrong on our side.')+' Nothing was recorded yet. You can try again or email '+CONTACT+'.';err.hidden=false}
+    });
+  })();
 
   // checklist
   var cbs=[].slice.call(document.querySelectorAll('#checks input'));
