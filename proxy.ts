@@ -5,7 +5,19 @@ import {CX_COOKIE, cxToken} from "./lib/cirquesAccess";
    sees the password page instead. The password lives in the CIRQUES_PASSWORD
    environment variable in Vercel; if it isn't set, the pages stay locked. */
 
+/* The website proposal is open without the password, so Christian can read
+   and sign it from the link alone. Everything else here stays locked. */
+const OPEN_PATHS = ["/cirques-experience/proposal"];
+const isOpen = (path: string) =>
+  OPEN_PATHS.some(p => path === p || path === p + "/" || path.startsWith(p + "/"));
+
 export async function proxy(req: NextRequest) {
+  if (isOpen(req.nextUrl.pathname)) {
+    const res = NextResponse.next();
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    res.headers.set("Cache-Control", "private, no-store");
+    return res;
+  }
   const pw = process.env.CIRQUES_PASSWORD;
   const got = req.cookies.get(CX_COOKIE)?.value;
   if (pw && got && got === (await cxToken(pw))) {
