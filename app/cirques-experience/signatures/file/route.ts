@@ -1,6 +1,6 @@
 import {list} from "@vercel/blob";
 
-// Password-protected by proxy.ts. Streams one saved signature (view or download).
+// Open (no password) per Marcos, Dec 18 2026. Streams one saved signature.
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {

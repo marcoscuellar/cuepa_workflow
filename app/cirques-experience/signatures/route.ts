@@ -1,6 +1,6 @@
 import {list} from "@vercel/blob";
 
-// Password-protected by proxy.ts (not in OPEN_PATHS). Lists every saved signature.
+// Open (no password) per Marcos, Dec 18 2026. noindex. Lists every saved signature.
 export const dynamic = "force-dynamic";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

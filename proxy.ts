@@ -12,6 +12,7 @@ const OPEN_PATHS = [
   "/cirques-experience/proposal",
   "/cirques-experience/website-audit",
   "/cirques-experience/audit-review",
+  "/cirques-experience/signatures", // open, no password (Marcos asked, Dec 18 2026)
 ];
 const isOpen = (path: string) =>
   OPEN_PATHS.some(p => path === p || path === p + "/" || path.startsWith(p + "/"));
