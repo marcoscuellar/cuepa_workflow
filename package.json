@@ -15,6 +15,7 @@
     "@base-ui/react": "^1.7.0",
     "@hookform/resolvers": "^5.7.1",
     "@shadcn/react": "^0.3.0",
+    "@vercel/blob": "^1.1.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "^1.1.1",
@@ -49,5 +50,5 @@
     "typescript": "5.9.3"
   },
   "type": "module",
-  "displayName": "CUEPA — Make Room for What Matters"
+  "displayName": "CUEPA \u2014 Make Room for What Matters"
 }

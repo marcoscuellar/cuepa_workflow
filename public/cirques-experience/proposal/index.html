@@ -959,10 +959,10 @@ body:not(.light) .k-mute{color:#B4BCBF}
       var docs=$('sgDocs').checked?'Yes':'No';
       var record=[TITLE,'Agreement version: '+VERSION,'','SIGNED BY','Name: '+name,role?'Title: '+role:null,'Organization: Cirques Experience','Email: '+email,'Typed signature: '+sig,'Signed at: '+readable,'Timestamp (UTC): '+stamp,'Everyday documents add-on: '+docs,'','CONSENT','The signer confirmed they intend this typed signature to be their electronic signature,','that they agree to do business electronically, and that they have authority to approve','this proposal on behalf of Cirques Experience.','','TERMS AGREED'].filter(function(l){return l!==null}).concat(TERMS.map(function(t){return t[0]+': '+t[1]})).join('\n');
       go.disabled=true;go.lastChild.textContent='Signing…';
-      fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,subject:'Signed: '+TITLE,note:record,copyTo:email})})
+      fetch('/api/cirques/sign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,subject:'Signed: '+TITLE,note:record})})
         .then(function(r){return r.json().catch(function(){return {}}).then(function(b){return {ok:r.ok,b:b}})})
         .then(function(x){
-          if(x.ok){err.hidden=true;say([['b','Signed. Thank you.','h'],['p','Marcos will be in touch within one business day with your first invoice, and we start on your forms right away.'],['p',x.b.copySent===false?'Your signature reached us. Your copy didn’t send just now, so Marcos will email it to you.':'A copy of what you signed is on its way to '+email+'.'],['p','Signed '+readable+'.','meta']]);try{localStorage.setItem('cirq-signed',stamp)}catch(_){}}
+          if(x.ok){err.hidden=true;say([['b','Signed. Thank you.','h'],['p','Marcos will be in touch within one business day with your first invoice, and we start on your forms right away.'],['p','Your signature is saved. Marcos will send you a copy of what you signed.'],['p','Signed '+readable+'.','meta']]);try{localStorage.setItem('cirq-signed',stamp)}catch(_){}}
           else fail(x.b&&x.b.error)
         })
         .catch(function(){fail()})
